@@ -5,10 +5,15 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     kotlin("multiplatform")
-    id("com.android.library")
     id("maven-publish")
     id("com.vanniktech.maven.publish")
 }
+
+// AGP 9 refuses com.android.library next to Kotlin Multiplatform unless the build sets
+// android.builtInKotlin=false and android.newDsl=false (see gradle.properties). Gradle's
+// accessor generation for precompiled script plugins applies the plugins{} block to a
+// synthetic project that doesn't see those properties, so the Android plugin is applied here.
+apply(plugin = "com.android.library")
 
 group = "com.genovich.components"
 
@@ -34,7 +39,7 @@ kotlin {
     jvm()
 }
 
-android {
+configure<com.android.build.api.dsl.LibraryExtension> {
     namespace = "com.genovich.arch"
     compileSdk = 36
     compileOptions {
