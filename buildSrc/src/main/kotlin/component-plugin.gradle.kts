@@ -82,7 +82,7 @@ mavenPublishing {
         developers {
             developer {
                 id.set("genovich")
-                name.set("Vladimir Genovihc")
+                name.set("Vladimir Genovich")
                 url.set("https://github.com/lynnfield/")
             }
         }

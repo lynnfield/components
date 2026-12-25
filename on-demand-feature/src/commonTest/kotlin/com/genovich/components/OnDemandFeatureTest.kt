@@ -1,8 +1,11 @@
 package com.genovich.components
 
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.ExperimentalForInheritanceCoroutinesApi
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.flow.FlowCollector
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -139,5 +142,43 @@ class OnDemandFeatureTest {
             listOf("Open", "FeatureAndClose", "Open"),
             kinds.filterNotNull().fold(listOf<String>()) { acc, kind -> if (acc.lastOrNull() == kind) acc else acc + kind },
         )
+    }
+
+    @Test
+    @OptIn(ExperimentalForInheritanceCoroutinesApi::class)
+    fun uiPublishedWhileFinishingIsCleared() = runTest {
+        // Publishes once more while being cancelled, as a collector on another thread can.
+        val lateFlow = object : StateFlow<String?> {
+            override val value: String get() = "ui"
+            override val replayCache: List<String?> get() = listOf(value)
+            override suspend fun collect(collector: FlowCollector<String?>): Nothing {
+                collector.emit("ui")
+                collector.emit(null)
+                try {
+                    awaitCancellation()
+                } finally {
+                    collector.emit("late ui")
+                }
+            }
+        }
+        val outputFlow = MutableStateFlow<StateFlow<String>?>(null)
+        val finish = CompletableDeferred<Unit>()
+        val onDemand = OnDemandFeature(
+            open = Action<Unit, Unit> { },
+            close = Action<Unit, Unit> { awaitCancellation() },
+            featureBuilder = { _: Unit -> Action<Unit, Unit> { finish.await() } to lateFlow },
+            outputFlow = outputFlow,
+        )
+
+        val finished = async { onDemand(Unit) }
+        runCurrent()
+        finish.complete(Unit)
+        finished.await()
+        assertNull(outputFlow.value)
+
+        val cancelled = async { OnDemandFeature(onDemand.open, onDemand.close, { Action<Unit, Unit> { awaitCancellation() } to lateFlow }, outputFlow)(Unit) }
+        runCurrent()
+        cancelled.cancelAndJoin()
+        assertNull(outputFlow.value)
     }
 }

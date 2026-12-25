@@ -4,8 +4,10 @@ package com.genovich.components
 
 import kotlinx.coroutines.ExperimentalForInheritanceCoroutinesApi
 import kotlinx.coroutines.flow.FlowCollector
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine as kotlinCombine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.distinctUntilChangedBy as kotlinDistinctUntilChangedBy
 import kotlinx.coroutines.flow.filterNotNull as kotlinFilterNotNull
 import kotlinx.coroutines.flow.map as kotlinMap
@@ -37,6 +39,7 @@ fun <T, R> StateFlow<T>.map(transform: (value: T) -> R): StateFlow<R> =
         override suspend fun collect(collector: FlowCollector<R>): Nothing {
             this@map
                 .kotlinMap(transform)
+                .distinctUntilChanged()
                 .collect(collector)
             error("Should not be reached")
         }
@@ -57,17 +60,24 @@ fun <T, K> StateFlow<T>.distinctUntilChangedBy(keySelector: (T) -> K): StateFlow
         }
     }
 
+/**
+ * A view of this flow without its `null`s. While the source is `null`, [StateFlow.value] is the last
+ * value seen through this view, by reading `value` or by collecting it, or [initial] if there was none.
+ * */
 fun <T : Any> StateFlow<T?>.filterNotNull(initial: T): StateFlow<T> =
     object : StateFlow<T> {
+        private val lastSeen = MutableStateFlow(initial)
+
         override val value: T
-            get() = this@filterNotNull.value ?: initial
+            get() = this@filterNotNull.value?.also { lastSeen.value = it } ?: lastSeen.value
         override val replayCache: List<T>
-            get() = this@filterNotNull.replayCache.filterNotNull().takeIf { it.isNotEmpty() }
-                ?: listOf(initial)
+            get() = listOf(value)
 
         override suspend fun collect(collector: FlowCollector<T>): Nothing {
             this@filterNotNull
                 .kotlinFilterNotNull()
+                .distinctUntilChanged()
+                .kotlinOnEach { lastSeen.value = it }
                 .collect(collector)
             error("Should not be reached")
         }
@@ -164,6 +174,7 @@ private inline fun <reified T, U> combineInternal(
 
         override suspend fun collect(collector: FlowCollector<U>): Nothing {
             kotlinCombine(flows.asList(), transform)
+                .distinctUntilChanged()
                 .collect(collector)
             error("Should not be reached")
         }

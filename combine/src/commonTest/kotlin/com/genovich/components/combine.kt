@@ -6,9 +6,12 @@ import kotlinx.coroutines.ExperimentalForInheritanceCoroutinesApi
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.FlowCollector
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.take
 import kotlinx.coroutines.flow.toList
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -88,5 +91,40 @@ class GeneratedShapeTests {
         assertNull(wrapped.value)
         source.value = "x"
         assertEquals("wrapped:x", wrapped.value)
+    }
+
+    @Test
+    fun mapAndCombineSkipEqualValues() = runTest {
+        val source = MutableStateFlow(1)
+        val mapped = mutableListOf<Boolean>()
+        val combined = mutableListOf<Boolean>()
+        backgroundScope.launch { source.map { it > 0 }.collect { mapped += it } }
+        backgroundScope.launch { combine(source, source) { a, b -> a + b > 0 }.collect { combined += it } }
+
+        listOf(1, 2, 3, -1).forEach {
+            source.value = it
+            runCurrent()
+        }
+
+        assertEquals(listOf(true, false), mapped)
+        assertEquals(listOf(true, false), combined)
+    }
+
+    @Test
+    fun filterNotNullKeepsLastSeenValue() = runTest {
+        val source = MutableStateFlow<String?>("one")
+        val read = source.filterNotNull("initial")
+        val collected = source.filterNotNull("initial")
+        backgroundScope.launch { collected.collect { } }
+
+        source.value = "two"
+        runCurrent()
+        assertEquals("two", read.value)
+
+        source.value = null
+        runCurrent()
+        assertEquals("two", read.value)
+        assertEquals("two", collected.value)
+        assertEquals("initial", source.filterNotNull("initial").value)
     }
 }
