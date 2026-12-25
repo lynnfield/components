@@ -1,10 +1,12 @@
 package com.genovich.components
 
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * Waits for [open] to answer, then builds the feature with [featureBuilder] and runs it
@@ -34,7 +36,10 @@ class OnDemandFeature<Input, Output, FeatureInput, FeatureUiState : Any>(
                 )
             } finally {
                 outputFlow.value = null
-                job.cancelAndJoin()
+                // The job may be publishing on another thread right now,
+                // so clear again once it can't publish anymore.
+                withContext(NonCancellable) { job.cancelAndJoin() }
+                outputFlow.value = null
             }
         }
     }
