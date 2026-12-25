@@ -80,9 +80,9 @@ repositories {
 }
 
 dependencies {
-    implementation("com.genovich.components:action:0.2.0")
-    implementation("com.genovich.components:uistate:0.2.0")
-    implementation("com.genovich.components:update-loop:0.2.0")
+    implementation("com.genovich.components:action:0.2.1")
+    implementation("com.genovich.components:uistate:0.2.1")
+    implementation("com.genovich.components:update-loop:0.2.1")
 }
 ```
 
