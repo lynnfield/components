@@ -1,0 +1,10 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.genovich.components:update-loop>
+final suspend inline fun <#A: kotlin/Any?, #B: kotlin/Any?> com.genovich.components/updateLoopUntil(#A, kotlin/Function1<#A, com.genovich.components/OneOf<#A, #B>>): #B // com.genovich.components/updateLoopUntil|updateLoopUntil(0:0;kotlin.Function1<0:0,com.genovich.components.OneOf<0:0,0:1>>){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]
+final suspend inline fun <#A: kotlin/Any?> com.genovich.components/updateLoop(#A, kotlin/Function1<#A, #A>): kotlin/Nothing // com.genovich.components/updateLoop|updateLoop(0:0;kotlin.Function1<0:0,0:0>){0§<kotlin.Any?>}[0]

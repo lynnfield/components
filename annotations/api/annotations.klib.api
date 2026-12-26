@@ -1,0 +1,27 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.genovich.components:annotations>
+open annotation class com.genovich.components/Diagram : kotlin/Annotation { // com.genovich.components/Diagram|null[0]
+    constructor <init>(kotlin/Int = ..., kotlin/String = ..., kotlin/String = ...) // com.genovich.components/Diagram.<init>|<init>(kotlin.Int;kotlin.String;kotlin.String){}[0]
+
+    final val checksum // com.genovich.components/Diagram.checksum|{}checksum[0]
+        final fun <get-checksum>(): kotlin/String // com.genovich.components/Diagram.checksum.<get-checksum>|<get-checksum>(){}[0]
+    final val layout // com.genovich.components/Diagram.layout|{}layout[0]
+        final fun <get-layout>(): kotlin/String // com.genovich.components/Diagram.layout.<get-layout>|<get-layout>(){}[0]
+    final val version // com.genovich.components/Diagram.version|{}version[0]
+        final fun <get-version>(): kotlin/Int // com.genovich.components/Diagram.version.<get-version>|<get-version>(){}[0]
+}
+
+open annotation class com.genovich.components/Node : kotlin/Annotation { // com.genovich.components/Node|null[0]
+    constructor <init>(kotlin/String = ..., kotlin/String = ...) // com.genovich.components/Node.<init>|<init>(kotlin.String;kotlin.String){}[0]
+
+    final val category // com.genovich.components/Node.category|{}category[0]
+        final fun <get-category>(): kotlin/String // com.genovich.components/Node.category.<get-category>|<get-category>(){}[0]
+    final val label // com.genovich.components/Node.label|{}label[0]
+        final fun <get-label>(): kotlin/String // com.genovich.components/Node.label.<get-label>|<get-label>(){}[0]
+}

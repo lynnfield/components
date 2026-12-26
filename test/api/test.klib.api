@@ -1,0 +1,21 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.genovich.components:test>
+final class <#A: kotlin/Any?, #B: kotlin/Any?> com.genovich.components.test/RecordingAction : com.genovich.components/Action<#A, #B> { // com.genovich.components.test/RecordingAction|null[0]
+    constructor <init>(kotlin.coroutines/SuspendFunction1<#A, #B>) // com.genovich.components.test/RecordingAction.<init>|<init>(kotlin.coroutines.SuspendFunction1<1:0,1:1>){}[0]
+
+    final val inputs // com.genovich.components.test/RecordingAction.inputs|{}inputs[0]
+        final fun <get-inputs>(): kotlin.collections/List<#A> // com.genovich.components.test/RecordingAction.inputs.<get-inputs>|<get-inputs>(){}[0]
+
+    final suspend fun invoke(#A): #B // com.genovich.components.test/RecordingAction.invoke|invoke(1:0){}[0]
+}
+
+final suspend fun <#A: kotlin/Any?, #B: kotlin/Any?> (kotlinx.coroutines.flow/StateFlow<com.genovich.components/UiState<#A, #B>?>).com.genovich.components.test/answer(#B): #A // com.genovich.components.test/answer|answer@kotlinx.coroutines.flow.StateFlow<com.genovich.components.UiState<0:0,0:1>?>(0:1){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]
+final suspend fun <#A: kotlin/Any?, #B: kotlin/Any?> (kotlinx.coroutines.flow/StateFlow<com.genovich.components/UiState<#A, #B>?>).com.genovich.components.test/answer(kotlin/Function1<#A, #B>): #A // com.genovich.components.test/answer|answer@kotlinx.coroutines.flow.StateFlow<com.genovich.components.UiState<0:0,0:1>?>(kotlin.Function1<0:0,0:1>){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]
+final suspend fun <#A: kotlin/Any?, #B: kotlin/Any?> (kotlinx.coroutines.flow/StateFlow<com.genovich.components/UiState<#A, #B>?>).com.genovich.components.test/answerEach(kotlin/Function1<#A, #B>): kotlin/Nothing // com.genovich.components.test/answerEach|answerEach@kotlinx.coroutines.flow.StateFlow<com.genovich.components.UiState<0:0,0:1>?>(kotlin.Function1<0:0,0:1>){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]
+final suspend fun <#A: kotlin/Any?, #B: kotlin/Any?> (kotlinx.coroutines.flow/StateFlow<com.genovich.components/UiState<#A, #B>?>).com.genovich.components.test/awaitRequest(): com.genovich.components/UiState<#A, #B> // com.genovich.components.test/awaitRequest|awaitRequest@kotlinx.coroutines.flow.StateFlow<com.genovich.components.UiState<0:0,0:1>?>(){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]

@@ -1,0 +1,9 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.genovich.components:while-active>
+final suspend inline fun com.genovich.components/whileActive(kotlin/Function0<kotlin/Unit>): kotlin/Nothing // com.genovich.components/whileActive|whileActive(kotlin.Function0<kotlin.Unit>){}[0]

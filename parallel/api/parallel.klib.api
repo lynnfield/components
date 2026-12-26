@@ -1,0 +1,15 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.genovich.components:parallel>
+final fun <#A: kotlin/Any?, #B: kotlin/Any?> com.genovich.components/buildParallel(kotlin.coroutines/SuspendFunction1<#A, #B>, kotlin.coroutines/SuspendFunction1<#A, #B>): kotlin.coroutines/SuspendFunction1<#A, #B> // com.genovich.components/buildParallel|buildParallel(kotlin.coroutines.SuspendFunction1<0:0,0:1>;kotlin.coroutines.SuspendFunction1<0:0,0:1>){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?> com.genovich.components/buildParallel(kotlin.coroutines/SuspendFunction0<#A>, kotlin.coroutines/SuspendFunction0<#A>): kotlin.coroutines/SuspendFunction0<#A> // com.genovich.components/buildParallel|buildParallel(kotlin.coroutines.SuspendFunction0<0:0>;kotlin.coroutines.SuspendFunction0<0:0>){0§<kotlin.Any?>}[0]
+final suspend fun <#A: kotlin/Any?, #B: kotlin/Any?> com.genovich.components/parallel(#A, kotlin.coroutines/SuspendFunction1<#A, #B>, kotlin.coroutines/SuspendFunction1<#A, #B>): #B // com.genovich.components/parallel|parallel(0:0;kotlin.coroutines.SuspendFunction1<0:0,0:1>;kotlin.coroutines.SuspendFunction1<0:0,0:1>){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]
+final suspend fun <#A: kotlin/Any?, #B: kotlin/Any?> com.genovich.components/parallel(#A, kotlin.coroutines/SuspendFunction1<#A, #B>, kotlin.coroutines/SuspendFunction1<#A, #B>, kotlin/Array<out kotlin.coroutines/SuspendFunction1<#A, #B>>...): #B // com.genovich.components/parallel|parallel(0:0;kotlin.coroutines.SuspendFunction1<0:0,0:1>;kotlin.coroutines.SuspendFunction1<0:0,0:1>;kotlin.Array<out|kotlin.coroutines.SuspendFunction1<0:0,0:1>>...){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]
+final suspend fun <#A: kotlin/Any?> com.genovich.components/parallel(kotlin.coroutines/SuspendFunction0<#A>, kotlin.coroutines/SuspendFunction0<#A>): #A // com.genovich.components/parallel|parallel(kotlin.coroutines.SuspendFunction0<0:0>;kotlin.coroutines.SuspendFunction0<0:0>){0§<kotlin.Any?>}[0]
+final suspend fun <#A: kotlin/Any?> com.genovich.components/parallel(kotlin.coroutines/SuspendFunction0<#A>, kotlin.coroutines/SuspendFunction0<#A>, kotlin/Array<out kotlin.coroutines/SuspendFunction0<#A>>...): #A // com.genovich.components/parallel|parallel(kotlin.coroutines.SuspendFunction0<0:0>;kotlin.coroutines.SuspendFunction0<0:0>;kotlin.Array<out|kotlin.coroutines.SuspendFunction0<0:0>>...){0§<kotlin.Any?>}[0]
+final suspend fun <#A: kotlin/Any?> com.genovich.components/race(kotlin.coroutines/SuspendFunction0<#A>, kotlin.coroutines/SuspendFunction0<#A>, kotlin/Array<out kotlin.coroutines/SuspendFunction0<#A>>...): #A // com.genovich.components/race|race(kotlin.coroutines.SuspendFunction0<0:0>;kotlin.coroutines.SuspendFunction0<0:0>;kotlin.Array<out|kotlin.coroutines.SuspendFunction0<0:0>>...){0§<kotlin.Any?>}[0]

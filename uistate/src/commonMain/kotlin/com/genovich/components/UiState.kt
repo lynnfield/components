@@ -75,7 +75,9 @@ typealias UiStateFlow<Input, Output> = StateFlow<UiState<Input, Output>?>
 
 typealias UiStateBinding<Input, Output> = Pair<Action<Input, Output>, UiStateFlow<Input, Output>>
 
-@Deprecated("Use Show with parameters instead")
+/**
+ * Creates a [Show] together with the [StateFlow] it publishes to.
+ * */
 fun <Input, Output> Show(): UiStateBinding<Input, Output> {
     val mutableStateFlow = MutableStateFlow<UiState<Input, Output>?>(null)
     return Show(mutableStateFlow) to mutableStateFlow

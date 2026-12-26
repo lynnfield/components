@@ -104,8 +104,7 @@ class UiStateTest {
     }
 
     @Test
-    @Suppress("DEPRECATION")
-    fun showWithoutParametersReportsItsValue() = runTest {
+    fun showCreatesItsOwnFlow() = runTest {
         val (show, state) = Show<String, Int>()
 
         val result = async { show("question") }

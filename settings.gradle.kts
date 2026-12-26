@@ -16,11 +16,14 @@ dependencyResolutionManagement {
 
 include(
     ":action",
+    ":all",
+    ":annotations",
     ":combine",
     ":on-demand-feature",
     ":one-of",
     ":parallel",
     ":show-progress",
+    ":test",
     ":try",
     ":try-again",
     ":uistate",

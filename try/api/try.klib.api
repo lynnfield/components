@@ -1,0 +1,21 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.genovich.components:try>
+abstract interface <#A: in kotlin/Any?> com.genovich.components/Catch { // com.genovich.components/Catch|null[0]
+    abstract suspend fun raise(#A): kotlin/Nothing // com.genovich.components/Catch.raise|raise(1:0){}[0]
+    open suspend fun <#A1: kotlin/Any?> invoke(com.genovich.components/OneOf<#A1, #A>): #A1 // com.genovich.components/Catch.invoke|invoke(com.genovich.components.OneOf<0:0,1:0>){0§<kotlin.Any?>}[0]
+}
+
+final class <#A: kotlin/Any?, #B: kotlin/Any?, #C: kotlin/Any?> com.genovich.components/Try : com.genovich.components/Action<#A, com.genovich.components/OneOf<#B, #C>> { // com.genovich.components/Try|null[0]
+    constructor <init>(kotlin/Function1<com.genovich.components/Catch<#C>, com.genovich.components/Action<#A, #B>>) // com.genovich.components/Try.<init>|<init>(kotlin.Function1<com.genovich.components.Catch<1:2>,com.genovich.components.Action<1:0,1:1>>){}[0]
+
+    final val buildAction // com.genovich.components/Try.buildAction|{}buildAction[0]
+        final fun <get-buildAction>(): kotlin/Function1<com.genovich.components/Catch<#C>, com.genovich.components/Action<#A, #B>> // com.genovich.components/Try.buildAction.<get-buildAction>|<get-buildAction>(){}[0]
+
+    final suspend fun invoke(#A): com.genovich.components/OneOf<#B, #C> // com.genovich.components/Try.invoke|invoke(1:0){}[0]
+}

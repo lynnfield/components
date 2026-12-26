@@ -1,0 +1,17 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.genovich.components:action>
+abstract fun interface <#A: in kotlin/Any?, #B: out kotlin/Any?> com.genovich.components/ActionBase { // com.genovich.components/ActionBase|null[0]
+    abstract suspend fun invoke(#A): #B // com.genovich.components/ActionBase.invoke|invoke(1:0){}[0]
+}
+
+abstract class <#A: in kotlin/Any?, #B: out kotlin/Any?> com.genovich.components/Action : com.genovich.components/ActionBase<#A, #B> { // com.genovich.components/Action|null[0]
+    constructor <init>() // com.genovich.components/Action.<init>|<init>(){}[0]
+}
+
+final fun <#A: kotlin/Any?, #B: kotlin/Any?> com.genovich.components/Action(kotlin.coroutines/SuspendFunction1<#A, #B>): com.genovich.components/Action<#A, #B> // com.genovich.components/Action|Action(kotlin.coroutines.SuspendFunction1<0:0,0:1>){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]

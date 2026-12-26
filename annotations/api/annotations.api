@@ -1,0 +1,11 @@
+public abstract interface annotation class com/genovich/components/Diagram : java/lang/annotation/Annotation {
+	public abstract fun checksum ()Ljava/lang/String;
+	public abstract fun layout ()Ljava/lang/String;
+	public abstract fun version ()I
+}
+
+public abstract interface annotation class com/genovich/components/Node : java/lang/annotation/Annotation {
+	public abstract fun category ()Ljava/lang/String;
+	public abstract fun label ()Ljava/lang/String;
+}
+

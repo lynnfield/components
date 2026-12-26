@@ -1,13 +1,17 @@
-@file:OptIn(ExperimentalWasmDsl::class)
+@file:OptIn(ExperimentalWasmDsl::class, ExperimentalAbiValidation::class)
 
+import com.vanniktech.maven.publish.JavadocJar
+import com.vanniktech.maven.publish.KotlinMultiplatform
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
+import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 import org.jetbrains.kotlin.gradle.plugin.getKotlinPluginVersion
 
 plugins {
     kotlin("multiplatform")
     id("com.vanniktech.maven.publish")
+    id("org.jetbrains.dokka")
 }
 
 // Set group and version eagerly, not only through the publishing plugin's properties:
@@ -43,6 +47,10 @@ kotlin {
     iosX64()
     iosArm64()
     iosSimulatorArm64()
+
+    // The public API of every module is written down in its `api` directory. `checkKotlinAbi` fails
+    // when the code no longer matches it; `updateKotlinAbi` writes the new API after a change made on purpose.
+    abiValidation()
 }
 
 // Klib-based targets (common metadata, JS, Wasm, Native) can only read a stdlib with the
@@ -66,6 +74,8 @@ configurations
 mavenPublishing {
     publishToMavenCentral()
     signAllPublications()
+    // The API docs go into the javadoc jar, where IDEs and javadoc.io look for them.
+    configure(KotlinMultiplatform(javadocJar = JavadocJar.Dokka("dokkaGeneratePublicationHtml")))
 
     pom {
         name.set(project.name)

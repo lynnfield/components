@@ -1,0 +1,38 @@
+public final class com/genovich/components/OnDemandFeature : com/genovich/components/Action {
+	public fun <init> (Lcom/genovich/components/Action;Lcom/genovich/components/Action;Lkotlin/jvm/functions/Function1;Lkotlinx/coroutines/flow/MutableStateFlow;)V
+	public final fun getClose ()Lcom/genovich/components/Action;
+	public final fun getFeatureBuilder ()Lkotlin/jvm/functions/Function1;
+	public final fun getOpen ()Lcom/genovich/components/Action;
+	public final fun getOutputFlow ()Lkotlinx/coroutines/flow/MutableStateFlow;
+	public fun invoke (Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/genovich/components/OnDemandFeatureKt {
+	public static final fun OnDemandFeature (Lkotlin/Pair;Lkotlin/Pair;Lkotlin/jvm/functions/Function1;)Lkotlin/Pair;
+}
+
+public abstract class com/genovich/components/OnDemandFeatureUiState {
+}
+
+public final class com/genovich/components/OnDemandFeatureUiState$FeatureAndClose : com/genovich/components/OnDemandFeatureUiState {
+	public fun <init> (Lkotlinx/coroutines/flow/StateFlow;Lkotlinx/coroutines/flow/StateFlow;)V
+	public final fun getCloseFlow ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun getFeatureFlow ()Lkotlinx/coroutines/flow/StateFlow;
+}
+
+public final class com/genovich/components/OnDemandFeatureUiState$Open : com/genovich/components/OnDemandFeatureUiState {
+	public fun <init> (Lkotlinx/coroutines/flow/StateFlow;)V
+	public final fun getFlow ()Lkotlinx/coroutines/flow/StateFlow;
+}
+
+public final class com/genovich/components/OnDemandFeatureUiStateFlow : kotlinx/coroutines/flow/StateFlow {
+	public fun <init> (Lkotlinx/coroutines/flow/StateFlow;Lkotlinx/coroutines/flow/StateFlow;Lkotlinx/coroutines/flow/StateFlow;)V
+	public fun collect (Lkotlinx/coroutines/flow/FlowCollector;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getCloseUiStateFlow ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun getFeatureUiStateFlow ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun getOpenUiStateFlow ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun getReplayCache ()Ljava/util/List;
+	public fun getValue ()Lcom/genovich/components/OnDemandFeatureUiState;
+	public synthetic fun getValue ()Ljava/lang/Object;
+}
+

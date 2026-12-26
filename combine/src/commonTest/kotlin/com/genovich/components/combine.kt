@@ -1,7 +1,8 @@
-@file:OptIn(ExperimentalForInheritanceCoroutinesApi::class)
+@file:OptIn(ExperimentalForInheritanceCoroutinesApi::class, ExperimentalCoroutinesApi::class)
 
 package com.genovich.components
 
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.ExperimentalForInheritanceCoroutinesApi
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitCancellation
@@ -11,12 +12,14 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.take
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
+import kotlin.time.Duration.Companion.milliseconds
 
 class Tests {
     @Test
@@ -126,5 +129,48 @@ class GeneratedShapeTests {
         assertEquals("two", read.value)
         assertEquals("two", collected.value)
         assertEquals("initial", source.filterNotNull("initial").value)
+    }
+
+    @Test
+    fun combinePassesNineValuesInOrder() {
+        fun flow(value: Int) = MutableStateFlow(value)
+
+        assertEquals(
+            "1234",
+            combine(flow(1), flow(2), flow(3), flow(4)) { a, b, c, d -> "$a$b$c$d" }.value,
+        )
+        assertEquals(
+            "12345",
+            combine(flow(1), flow(2), flow(3), flow(4), flow(5)) { a, b, c, d, e -> "$a$b$c$d$e" }.value,
+        )
+        assertEquals(
+            "123456789",
+            combine(
+                flow(1), flow(2), flow(3), flow(4), flow(5), flow(6), flow(7), flow(8), flow(9),
+            ) { a, b, c, d, e, f, g, h, i -> "$a$b$c$d$e$f$g$h$i" }.value,
+        )
+    }
+
+    @Test
+    fun debounceNullHidesShortGaps() = runTest {
+        val source = MutableStateFlow<String?>(null)
+        val seen = mutableListOf<String?>()
+        backgroundScope.launch { source.debounceNull(100.milliseconds).collect { seen += it } }
+        runCurrent()
+        assertEquals(listOf<String?>(null), seen) // the first null isn't held back
+
+        source.value = "one"
+        runCurrent()
+        source.value = null
+        advanceTimeBy(50.milliseconds)
+        source.value = "two"
+        runCurrent()
+        assertEquals(listOf(null, "one", "two"), seen)
+
+        source.value = null
+        advanceTimeBy(99.milliseconds)
+        assertEquals(listOf(null, "one", "two"), seen)
+        advanceTimeBy(2.milliseconds)
+        assertEquals(listOf(null, "one", "two", null), seen)
     }
 }
