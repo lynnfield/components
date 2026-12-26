@@ -52,7 +52,22 @@ val guessNumber = GuessNumber(
 ```
 
 While `askGuess` waits, `askGuessState` holds a `UiState`: `input` is what to show, and calling `action(50)` answers it.
-When there is nothing to ask, the state is `null`. A test can answer in the same way, with no UI.
+When there is nothing to ask, the state is `null`.
+
+A test can answer in the same way, with no UI. The `test` module has helpers for it (from 0.3.0):
+
+```kotlin
+@Test
+fun findsTheNumber() = runTest {
+    val (askGuess, askGuessState) = Show<Hint?, Int>()
+    val guessNumber = GuessNumber(askGuess, compare = Action { if (it < 42) Hint.TooLow else Hint.Correct })
+    val result = async { guessNumber(Unit) }
+
+    assertEquals(null, askGuessState.answer(10))
+    assertEquals(Hint.TooLow, askGuessState.answer(42))
+    assertEquals(42, result.await())
+}
+```
 
 ## Modules
 
@@ -63,7 +78,7 @@ Each module is its own artifact, so take only what you need.
 | `action` | `Action`, the suspend function everything else is built from |
 | `one-of` | `OneOf`, one of two values: a result or an error, stop or go on |
 | `uistate` | `Show` asks the outside world and waits for the answer; `Publish` only tells it something |
-| `parallel` | `parallel` runs several functions at once, returns the first result and cancels the rest |
+| `parallel` | `parallel` runs several functions at once, returns the first result and cancels the rest; `race` does it for functions without an input |
 | `while-active` | `whileActive` repeats a block until the coroutine is cancelled |
 | `update-loop` | `updateLoop` and `updateLoopUntil`, loops that carry a state from step to step |
 | `try` | `Try` turns an error raised inside an action into a `OneOf` result |
@@ -71,6 +86,9 @@ Each module is its own artifact, so take only what you need.
 | `show-progress` | `ShowProgress` shows progress while an action runs |
 | `on-demand-feature` | `OnDemandFeature` starts a part of the app when it is opened and stops it when it is closed |
 | `combine` | `map`, `combine` and others for `StateFlow`, whose result is still a `StateFlow` |
+| `annotations` | `@Node` and `@Diagram`, which [Visual IDE](https://github.com/lynnfield/visual-ide) reads from the source code |
+| `test` | `RecordingAction` and `answer`, for tests that play the outside world |
+| `all` | everything above except `test`, in one dependency |
 
 ## Install
 
@@ -94,15 +112,19 @@ Targets: JVM (also for Android), JS and Wasm in the browser, and iOS.
   keeps its thread busy, which freezes a browser tab.
 - One `Show` can show one request at a time. If two coroutines ask through the same one, the later request replaces the
   earlier.
-- `parallel` with three or more functions that take no input needs its type written out, `parallel<String>({ … }, { … },
-  { … })`. Without it the call is ambiguous.
+- For three or more functions that take no input, use `race({ … }, { … }, { … })`. The same call to `parallel` can also
+  mean an input and two functions.
 
 ## Development
 
 ```shell
 ./gradlew jvmTest   # fast
 ./gradlew allTests  # every target; the browser ones need Chrome, the iOS ones a Mac
+./gradlew checkKotlinAbi   # fails if the public API changed
+./gradlew updateKotlinAbi  # writes the changed API to the `api` directories, commit them with the change
 ```
+
+What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
 
 To release, push a tag such as `v0.2.1`. CI tests and uploads that version to Maven Central, and the deployment then
 waits in the Central portal until you publish it there.

@@ -1,0 +1,13 @@
+public final class com/genovich/components/test/AnswerKt {
+	public static final fun answer (Lkotlinx/coroutines/flow/StateFlow;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static final fun answer (Lkotlinx/coroutines/flow/StateFlow;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static final fun answerEach (Lkotlinx/coroutines/flow/StateFlow;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static final fun awaitRequest (Lkotlinx/coroutines/flow/StateFlow;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/genovich/components/test/RecordingAction : com/genovich/components/Action {
+	public fun <init> (Lkotlin/jvm/functions/Function2;)V
+	public final fun getInputs ()Ljava/util/List;
+	public fun invoke (Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+

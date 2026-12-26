@@ -25,8 +25,7 @@ class ParallelTest {
 
     @Test
     fun threeLanesWithoutInput() = runTest {
-        // The type argument picks the overload: plain lambdas would also fit the ones with an input.
-        assertEquals("third", parallel<String>({ awaitCancellation() }, { awaitCancellation() }, { "third" }))
+        assertEquals("third", race({ awaitCancellation() }, { awaitCancellation() }, { "third" }))
     }
 
     @Test

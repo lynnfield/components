@@ -67,14 +67,16 @@ fun <Input, Output, FeatureInput, OpenUiState : Any, CloseUiState : Any, Feature
 sealed class OnDemandFeatureUiState<out OpenUiState : Any, out CloseUiState : Any, out FeatureUiState : Any> {
     class Open<OpenUiState : Any>(val flow: StateFlow<OpenUiState>) : OnDemandFeatureUiState<OpenUiState, Nothing, Nothing>()
     class FeatureAndClose<CloseUiState : Any, FeatureUiState : Any>(
-        val featureFlow: StateFlow<FeatureUiState>,
+        /** `null` while the feature runs but shows nothing itself, e.g. between two of its screens. */
+        val featureFlow: StateFlow<FeatureUiState>?,
         val closeFlow: StateFlow<CloseUiState>,
     ) : OnDemandFeatureUiState<Nothing, CloseUiState, FeatureUiState>()
 }
 
 /**
  * [OnDemandFeatureUiState.Open] while only [openUiStateFlow] has a value,
- * [OnDemandFeatureUiState.FeatureAndClose] while the feature runs next to [closeUiStateFlow],
+ * [OnDemandFeatureUiState.FeatureAndClose] while the feature runs and [closeUiStateFlow] has a value,
+ * even if the feature shows nothing itself,
  * otherwise `null`.
  * */
 class OnDemandFeatureUiStateFlow<OpenUiState : Any, CloseUiState : Any, FeatureUiState : Any>(
@@ -88,7 +90,7 @@ class OnDemandFeatureUiStateFlow<OpenUiState : Any, CloseUiState : Any, FeatureU
     transform = { openUiStateFlow, closeUiStateFlow, featureUiStateFlow ->
         if (openUiStateFlow != null && closeUiStateFlow == null && featureUiStateFlow == null) {
             OnDemandFeatureUiState.Open(openUiStateFlow)
-        } else if (openUiStateFlow == null && closeUiStateFlow != null && featureUiStateFlow != null) {
+        } else if (openUiStateFlow == null && closeUiStateFlow != null) {
             OnDemandFeatureUiState.FeatureAndClose(featureUiStateFlow, closeUiStateFlow)
         } else {
             null

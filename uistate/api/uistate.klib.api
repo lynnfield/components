@@ -1,0 +1,66 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.genovich.components:uistate>
+abstract interface com.genovich.components/Logger : kotlin.coroutines/CoroutineContext.Element { // com.genovich.components/Logger|null[0]
+    open val key // com.genovich.components/Logger.key|{}key[0]
+        open fun <get-key>(): kotlin.coroutines/CoroutineContext.Key<*> // com.genovich.components/Logger.key.<get-key>|<get-key>(){}[0]
+
+    abstract fun log(kotlin/String, kotlin/Throwable? = ...) // com.genovich.components/Logger.log|log(kotlin.String;kotlin.Throwable?){}[0]
+
+    final object Key : kotlin.coroutines/CoroutineContext.Key<com.genovich.components/Logger> // com.genovich.components/Logger.Key|null[0]
+}
+
+final class <#A: kotlin/Any> com.genovich.components/Publish : com.genovich.components/Action<#A?, kotlin/Unit> { // com.genovich.components/Publish|null[0]
+    constructor <init>(kotlin/Function1<#A?, kotlin/Unit>) // com.genovich.components/Publish.<init>|<init>(kotlin.Function1<1:0?,kotlin.Unit>){}[0]
+    constructor <init>(kotlinx.coroutines.flow/MutableStateFlow<#A?>) // com.genovich.components/Publish.<init>|<init>(kotlinx.coroutines.flow.MutableStateFlow<1:0?>){}[0]
+
+    final val update // com.genovich.components/Publish.update|{}update[0]
+        final fun <get-update>(): kotlin/Function1<#A?, kotlin/Unit> // com.genovich.components/Publish.update.<get-update>|<get-update>(){}[0]
+
+    final fun component1(): kotlin/Function1<#A?, kotlin/Unit> // com.genovich.components/Publish.component1|component1(){}[0]
+    final fun copy(kotlin/Function1<#A?, kotlin/Unit> = ...): com.genovich.components/Publish<#A> // com.genovich.components/Publish.copy|copy(kotlin.Function1<1:0?,kotlin.Unit>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.genovich.components/Publish.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.genovich.components/Publish.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.genovich.components/Publish.toString|toString(){}[0]
+    final suspend fun invoke(#A?) // com.genovich.components/Publish.invoke|invoke(1:0?){}[0]
+}
+
+final class <#A: kotlin/Any?, #B: kotlin/Any?> com.genovich.components/Show : com.genovich.components/Action<#A, #B> { // com.genovich.components/Show|null[0]
+    constructor <init>(kotlin/Function1<com.genovich.components/UiState<#A, #B>?, kotlin/Unit>) // com.genovich.components/Show.<init>|<init>(kotlin.Function1<com.genovich.components.UiState<1:0,1:1>?,kotlin.Unit>){}[0]
+    constructor <init>(kotlinx.coroutines.flow/MutableStateFlow<com.genovich.components/UiState<#A, #B>?>) // com.genovich.components/Show.<init>|<init>(kotlinx.coroutines.flow.MutableStateFlow<com.genovich.components.UiState<1:0,1:1>?>){}[0]
+
+    final val update // com.genovich.components/Show.update|{}update[0]
+        final fun <get-update>(): kotlin/Function1<com.genovich.components/UiState<#A, #B>?, kotlin/Unit> // com.genovich.components/Show.update.<get-update>|<get-update>(){}[0]
+
+    final fun component1(): kotlin/Function1<com.genovich.components/UiState<#A, #B>?, kotlin/Unit> // com.genovich.components/Show.component1|component1(){}[0]
+    final fun copy(kotlin/Function1<com.genovich.components/UiState<#A, #B>?, kotlin/Unit> = ...): com.genovich.components/Show<#A, #B> // com.genovich.components/Show.copy|copy(kotlin.Function1<com.genovich.components.UiState<1:0,1:1>?,kotlin.Unit>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.genovich.components/Show.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.genovich.components/Show.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.genovich.components/Show.toString|toString(){}[0]
+    final suspend fun invoke(#A): #B // com.genovich.components/Show.invoke|invoke(1:0){}[0]
+}
+
+final class <#A: kotlin/Any?, #B: kotlin/Any?> com.genovich.components/UiState { // com.genovich.components/UiState|null[0]
+    constructor <init>(#A, kotlin/Function1<#B, kotlin/Unit>) // com.genovich.components/UiState.<init>|<init>(1:0;kotlin.Function1<1:1,kotlin.Unit>){}[0]
+    constructor <init>(kotlin/Pair<#A, kotlin/Function1<#B, kotlin/Unit>>) // com.genovich.components/UiState.<init>|<init>(kotlin.Pair<1:0,kotlin.Function1<1:1,kotlin.Unit>>){}[0]
+
+    final val action // com.genovich.components/UiState.action|{}action[0]
+        final fun <get-action>(): kotlin/Function1<#B, kotlin/Unit> // com.genovich.components/UiState.action.<get-action>|<get-action>(){}[0]
+    final val input // com.genovich.components/UiState.input|{}input[0]
+        final fun <get-input>(): #A // com.genovich.components/UiState.input.<get-input>|<get-input>(){}[0]
+    final val value // com.genovich.components/UiState.value|{}value[0]
+        final fun <get-value>(): kotlin/Pair<#A, kotlin/Function1<#B, kotlin/Unit>> // com.genovich.components/UiState.value.<get-value>|<get-value>(){}[0]
+
+    final fun component1(): #A // com.genovich.components/UiState.component1|component1(){}[0]
+    final fun component2(): kotlin/Function1<#B, kotlin/Unit> // com.genovich.components/UiState.component2|component2(){}[0]
+}
+
+final fun <#A: kotlin/Any> com.genovich.components/Publish(): kotlin/Pair<com.genovich.components/Action<#A?, kotlin/Unit>, kotlinx.coroutines.flow/StateFlow<#A?>> // com.genovich.components/Publish|Publish(){0§<kotlin.Any>}[0]
+final fun <#A: kotlin/Any?, #B: kotlin/Any?> (kotlinx.coroutines/CancellableContinuation<#B>).com.genovich.components/asCallback(kotlin/Function1<com.genovich.components/UiState<#A, #B>?, kotlin/Unit>): kotlin/Function1<#B, kotlin/Unit> // com.genovich.components/asCallback|asCallback@kotlinx.coroutines.CancellableContinuation<0:1>(kotlin.Function1<com.genovich.components.UiState<0:0,0:1>?,kotlin.Unit>){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?, #B: kotlin/Any?> com.genovich.components/Show(): kotlin/Pair<com.genovich.components/Action<#A, #B>, kotlinx.coroutines.flow/StateFlow<com.genovich.components/UiState<#A, #B>?>> // com.genovich.components/Show|Show(){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]
+final suspend fun <#A: kotlin/Any?, #B: kotlin/Any?> (kotlin/Function1<com.genovich.components/UiState<#A, #B>?, kotlin/Unit>).com.genovich.components/showAndGetResult(#A): #B // com.genovich.components/showAndGetResult|showAndGetResult@kotlin.Function1<com.genovich.components.UiState<0:0,0:1>?,kotlin.Unit>(0:0){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]

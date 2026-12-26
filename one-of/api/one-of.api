@@ -1,0 +1,25 @@
+public abstract class com/genovich/components/OneOf {
+}
+
+public final class com/genovich/components/OneOf$First : com/genovich/components/OneOf {
+	public fun <init> (Ljava/lang/Object;)V
+	public final fun component1 ()Ljava/lang/Object;
+	public final fun copy (Ljava/lang/Object;)Lcom/genovich/components/OneOf$First;
+	public static synthetic fun copy$default (Lcom/genovich/components/OneOf$First;Ljava/lang/Object;ILjava/lang/Object;)Lcom/genovich/components/OneOf$First;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFirst ()Ljava/lang/Object;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/genovich/components/OneOf$Second : com/genovich/components/OneOf {
+	public fun <init> (Ljava/lang/Object;)V
+	public final fun component1 ()Ljava/lang/Object;
+	public final fun copy (Ljava/lang/Object;)Lcom/genovich/components/OneOf$Second;
+	public static synthetic fun copy$default (Lcom/genovich/components/OneOf$Second;Ljava/lang/Object;ILjava/lang/Object;)Lcom/genovich/components/OneOf$Second;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSecond ()Ljava/lang/Object;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+

@@ -1,0 +1,5 @@
+public final class com/genovich/components/UpdateLoopKt {
+	public static final fun updateLoop (Ljava/lang/Object;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static final fun updateLoopUntil (Ljava/lang/Object;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+

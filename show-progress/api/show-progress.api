@@ -1,0 +1,19 @@
+public final class com/genovich/components/Progress {
+	public static final field INSTANCE Lcom/genovich/components/Progress;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/genovich/components/ShowProgress : com/genovich/components/Action {
+	public fun <init> (Lcom/genovich/components/Action;Lcom/genovich/components/Action;)V
+	public final fun getOriginal ()Lcom/genovich/components/Action;
+	public final fun getShowProgress ()Lcom/genovich/components/Action;
+	public fun invoke (Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/genovich/components/ShowProgressKt {
+	public static final fun ShowProgress (Lcom/genovich/components/Action;)Lkotlin/Pair;
+	public static final fun ShowProgress (Lcom/genovich/components/Action;Lkotlin/Pair;)Lkotlin/Pair;
+}
+

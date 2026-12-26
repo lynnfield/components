@@ -68,4 +68,19 @@ class ShowProgressTest {
         result.await()
         assertNull(progress.value)
     }
+
+    @Test
+    fun createsItsOwnFlow() = runTest {
+        val release = CompletableDeferred<Unit>()
+        val (action, progress) = ShowProgress(Action<Unit, Unit> { release.await() })
+        assertNull(progress.value)
+
+        val result = async { action(Unit) }
+        runCurrent()
+        assertEquals(Progress, progress.value)
+
+        release.complete(Unit)
+        result.await()
+        assertNull(progress.value)
+    }
 }

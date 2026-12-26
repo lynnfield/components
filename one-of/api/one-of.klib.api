@@ -1,0 +1,35 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.genovich.components:one-of>
+sealed class <#A: out kotlin/Any?, #B: out kotlin/Any?> com.genovich.components/OneOf { // com.genovich.components/OneOf|null[0]
+    final class <#A1: kotlin/Any?> First : com.genovich.components/OneOf<#A1, kotlin/Nothing> { // com.genovich.components/OneOf.First|null[0]
+        constructor <init>(#A1) // com.genovich.components/OneOf.First.<init>|<init>(1:0){}[0]
+
+        final val first // com.genovich.components/OneOf.First.first|{}first[0]
+            final fun <get-first>(): #A1 // com.genovich.components/OneOf.First.first.<get-first>|<get-first>(){}[0]
+
+        final fun component1(): #A1 // com.genovich.components/OneOf.First.component1|component1(){}[0]
+        final fun copy(#A1 = ...): com.genovich.components/OneOf.First<#A1> // com.genovich.components/OneOf.First.copy|copy(1:0){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.genovich.components/OneOf.First.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.genovich.components/OneOf.First.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.genovich.components/OneOf.First.toString|toString(){}[0]
+    }
+
+    final class <#A1: kotlin/Any?> Second : com.genovich.components/OneOf<kotlin/Nothing, #A1> { // com.genovich.components/OneOf.Second|null[0]
+        constructor <init>(#A1) // com.genovich.components/OneOf.Second.<init>|<init>(1:0){}[0]
+
+        final val second // com.genovich.components/OneOf.Second.second|{}second[0]
+            final fun <get-second>(): #A1 // com.genovich.components/OneOf.Second.second.<get-second>|<get-second>(){}[0]
+
+        final fun component1(): #A1 // com.genovich.components/OneOf.Second.component1|component1(){}[0]
+        final fun copy(#A1 = ...): com.genovich.components/OneOf.Second<#A1> // com.genovich.components/OneOf.Second.copy|copy(1:0){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.genovich.components/OneOf.Second.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.genovich.components/OneOf.Second.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.genovich.components/OneOf.Second.toString|toString(){}[0]
+    }
+}

@@ -6,7 +6,8 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.selects.select
 
 /**
- * Run [fun1] and [fun2] in parallel.
+ * Run [fun1] and [fun2] in parallel. The first one to finish gives the result, the other is cancelled.
+ * For more functions, see [race].
  * */
 suspend fun <Output> parallel(
     fun1: suspend () -> Output,
@@ -47,6 +48,10 @@ suspend fun <Input, Output> parallel(
     }
 }
 
+/**
+ * Run [fun1], [fun2] and all the [others] in parallel.
+ * Feeds [input] to each of them.
+ * */
 suspend fun <Input, Output> parallel(
     input: Input,
     fun1: suspend (Input) -> Output,
@@ -64,7 +69,14 @@ suspend fun <Input, Output> parallel(
     }
 }
 
-suspend fun <Output> parallel(
+/**
+ * Run [fun1], [fun2] and all the [others] in parallel. The first one to finish gives the result,
+ * the rest are cancelled.
+ *
+ * The same as [parallel] without an input, for any number of functions. It has its own name because
+ * `parallel({ … }, { … }, { … })` can also be read as an input and two functions.
+ * */
+suspend fun <Output> race(
     fun1: suspend () -> Output,
     fun2: suspend () -> Output,
     vararg others: suspend () -> Output
@@ -79,6 +91,16 @@ suspend fun <Output> parallel(
         coroutineContext.cancelChildren()
     }
 }
+
+@Deprecated(
+    "Ambiguous with plain lambdas: use race",
+    ReplaceWith("race(fun1, fun2, *others)", "com.genovich.components.race"),
+)
+suspend fun <Output> parallel(
+    fun1: suspend () -> Output,
+    fun2: suspend () -> Output,
+    vararg others: suspend () -> Output
+): Output = race(fun1, fun2, *others)
 
 /**
  * Build a function that runs [fun1] and [fun2] in parallel.

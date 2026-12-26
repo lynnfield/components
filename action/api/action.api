@@ -1,0 +1,12 @@
+public abstract class com/genovich/components/Action : com/genovich/components/ActionBase {
+	public fun <init> ()V
+}
+
+public abstract interface class com/genovich/components/ActionBase {
+	public abstract fun invoke (Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/genovich/components/ActionKt {
+	public static final fun Action (Lkotlin/jvm/functions/Function2;)Lcom/genovich/components/Action;
+}
+

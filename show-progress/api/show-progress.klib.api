@@ -1,0 +1,27 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.genovich.components:show-progress>
+final class <#A: kotlin/Any?, #B: kotlin/Any?> com.genovich.components/ShowProgress : com.genovich.components/Action<#A, #B> { // com.genovich.components/ShowProgress|null[0]
+    constructor <init>(com.genovich.components/Action<#A, #B>, com.genovich.components/Action<com.genovich.components/Progress?, kotlin/Unit>) // com.genovich.components/ShowProgress.<init>|<init>(com.genovich.components.Action<1:0,1:1>;com.genovich.components.Action<com.genovich.components.Progress?,kotlin.Unit>){}[0]
+
+    final val original // com.genovich.components/ShowProgress.original|{}original[0]
+        final fun <get-original>(): com.genovich.components/Action<#A, #B> // com.genovich.components/ShowProgress.original.<get-original>|<get-original>(){}[0]
+    final val showProgress // com.genovich.components/ShowProgress.showProgress|{}showProgress[0]
+        final fun <get-showProgress>(): com.genovich.components/Action<com.genovich.components/Progress?, kotlin/Unit> // com.genovich.components/ShowProgress.showProgress.<get-showProgress>|<get-showProgress>(){}[0]
+
+    final suspend fun invoke(#A): #B // com.genovich.components/ShowProgress.invoke|invoke(1:0){}[0]
+}
+
+final object com.genovich.components/Progress { // com.genovich.components/Progress|null[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.genovich.components/Progress.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.genovich.components/Progress.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.genovich.components/Progress.toString|toString(){}[0]
+}
+
+final fun <#A: kotlin/Any?, #B: kotlin/Any?> com.genovich.components/ShowProgress(com.genovich.components/Action<#A, #B>): kotlin/Pair<com.genovich.components/Action<#A, #B>, kotlinx.coroutines.flow/StateFlow<com.genovich.components/Progress?>> // com.genovich.components/ShowProgress|ShowProgress(com.genovich.components.Action<0:0,0:1>){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?, #B: kotlin/Any?> com.genovich.components/ShowProgress(com.genovich.components/Action<#A, #B>, kotlin/Pair<com.genovich.components/Action<com.genovich.components/Progress?, kotlin/Unit>, kotlinx.coroutines.flow/StateFlow<com.genovich.components/Progress?>>): kotlin/Pair<com.genovich.components/Action<#A, #B>, kotlinx.coroutines.flow/StateFlow<com.genovich.components/Progress?>> // com.genovich.components/ShowProgress|ShowProgress(com.genovich.components.Action<0:0,0:1>;kotlin.Pair<com.genovich.components.Action<com.genovich.components.Progress?,kotlin.Unit>,kotlinx.coroutines.flow.StateFlow<com.genovich.components.Progress?>>){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]

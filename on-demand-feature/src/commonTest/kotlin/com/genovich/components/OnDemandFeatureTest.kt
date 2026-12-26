@@ -125,10 +125,11 @@ class OnDemandFeatureTest {
         runCurrent()
         val featureAndClose =
             assertIs<OnDemandFeatureUiState.FeatureAndClose<UiState<String, String>, UiState<Int, String>>>(projection.value)
-        assertEquals(3, featureAndClose.featureFlow.value.input)
+        val featureFlow = assertNotNull(featureAndClose.featureFlow)
+        assertEquals(3, featureFlow.value.input)
         assertEquals("input", featureAndClose.closeFlow.value.input)
 
-        featureAndClose.featureFlow.value.action("done")
+        featureFlow.value.action("done")
         assertEquals("done", first.await())
         runCurrent()
         assertNull(projection.value)
@@ -180,5 +181,25 @@ class OnDemandFeatureTest {
         runCurrent()
         cancelled.cancelAndJoin()
         assertNull(outputFlow.value)
+    }
+
+    @Test
+    fun closeIsOfferedWhileFeatureShowsNothing() = runTest {
+        val (onDemand, projection) = OnDemandFeature(
+            open = Show(openState) to openState,
+            close = Show(closeState) to closeState,
+            featureBuilder = { _: String -> Action<Int, String> { awaitCancellation() } to featureState },
+        )
+
+        val result = async { onDemand("input") }
+        runCurrent()
+        assertNotNull(openState.value).action(1)
+        runCurrent()
+
+        val state = assertIs<OnDemandFeatureUiState.FeatureAndClose<UiState<String, String>, String>>(projection.value)
+        assertNull(state.featureFlow)
+
+        state.closeFlow.value.action("closed")
+        assertEquals("closed", result.await())
     }
 }

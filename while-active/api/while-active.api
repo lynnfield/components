@@ -1,0 +1,4 @@
+public final class com/genovich/components/WhileActiveKt {
+	public static final fun whileActive (Lkotlin/jvm/functions/Function0;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+

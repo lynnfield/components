@@ -1,0 +1,36 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.genovich.components:try-again>
+final class <#A: kotlin/Any?, #B: kotlin/Any?, #C: kotlin/Any?> com.genovich.components/TryAgain : com.genovich.components/Action<#A, #B> { // com.genovich.components/TryAgain|null[0]
+    constructor <init>(com.genovich.components/Action<#A, com.genovich.components/OneOf<#B, #C>>, com.genovich.components/Action<#C, kotlin/Unit>) // com.genovich.components/TryAgain.<init>|<init>(com.genovich.components.Action<1:0,com.genovich.components.OneOf<1:1,1:2>>;com.genovich.components.Action<1:2,kotlin.Unit>){}[0]
+
+    final val action // com.genovich.components/TryAgain.action|{}action[0]
+        final fun <get-action>(): com.genovich.components/Action<#A, com.genovich.components/OneOf<#B, #C>> // com.genovich.components/TryAgain.action.<get-action>|<get-action>(){}[0]
+    final val showError // com.genovich.components/TryAgain.showError|{}showError[0]
+        final fun <get-showError>(): com.genovich.components/Action<#C, kotlin/Unit> // com.genovich.components/TryAgain.showError.<get-showError>|<get-showError>(){}[0]
+
+    final suspend fun invoke(#A): #B // com.genovich.components/TryAgain.invoke|invoke(1:0){}[0]
+}
+
+sealed class <#A: out kotlin/Any, #B: out kotlin/Any> com.genovich.components/TryAgainUiState { // com.genovich.components/TryAgainUiState|null[0]
+    final class <#A1: kotlin/Any> Action : com.genovich.components/TryAgainUiState<#A1, kotlin/Nothing> { // com.genovich.components/TryAgainUiState.Action|null[0]
+        constructor <init>(kotlinx.coroutines.flow/StateFlow<#A1>) // com.genovich.components/TryAgainUiState.Action.<init>|<init>(kotlinx.coroutines.flow.StateFlow<1:0>){}[0]
+
+        final val flow // com.genovich.components/TryAgainUiState.Action.flow|{}flow[0]
+            final fun <get-flow>(): kotlinx.coroutines.flow/StateFlow<#A1> // com.genovich.components/TryAgainUiState.Action.flow.<get-flow>|<get-flow>(){}[0]
+    }
+
+    final class <#A1: kotlin/Any> Error : com.genovich.components/TryAgainUiState<kotlin/Nothing, #A1> { // com.genovich.components/TryAgainUiState.Error|null[0]
+        constructor <init>(kotlinx.coroutines.flow/StateFlow<#A1>) // com.genovich.components/TryAgainUiState.Error.<init>|<init>(kotlinx.coroutines.flow.StateFlow<1:0>){}[0]
+
+        final val flow // com.genovich.components/TryAgainUiState.Error.flow|{}flow[0]
+            final fun <get-flow>(): kotlinx.coroutines.flow/StateFlow<#A1> // com.genovich.components/TryAgainUiState.Error.flow.<get-flow>|<get-flow>(){}[0]
+    }
+}
+
+final fun <#A: kotlin/Any?, #B: kotlin/Any?, #C: kotlin/Any?, #D: kotlin/Any> com.genovich.components/TryAgain(kotlin/Pair<com.genovich.components/Action<#A, com.genovich.components/OneOf<#B, #C>>, kotlinx.coroutines.flow/StateFlow<#D?>>, kotlin/Pair<com.genovich.components/Action<#C, kotlin/Unit>, kotlinx.coroutines.flow/StateFlow<com.genovich.components/UiState<#C, kotlin/Unit>?>>): kotlin/Pair<com.genovich.components/Action<#A, #B>, kotlinx.coroutines.flow/StateFlow<com.genovich.components/TryAgainUiState<#D, com.genovich.components/UiState<#C, kotlin/Unit>>?>> // com.genovich.components/TryAgain|TryAgain(kotlin.Pair<com.genovich.components.Action<0:0,com.genovich.components.OneOf<0:1,0:2>>,kotlinx.coroutines.flow.StateFlow<0:3?>>;kotlin.Pair<com.genovich.components.Action<0:2,kotlin.Unit>,kotlinx.coroutines.flow.StateFlow<com.genovich.components.UiState<0:2,kotlin.Unit>?>>){0§<kotlin.Any?>;1§<kotlin.Any?>;2§<kotlin.Any?>;3§<kotlin.Any>}[0]
