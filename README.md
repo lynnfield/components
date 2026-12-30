@@ -1,5 +1,7 @@
 # Components
 
+[![Maven Central](https://img.shields.io/maven-central/v/com.genovich.components/action?label=Maven%20Central)](https://central.sonatype.com/namespace/com.genovich.components)
+
 Small Kotlin Multiplatform building blocks for composing app logic out of suspend functions.
 
 The logic is the core of the app, and everything else is built around it:
@@ -54,7 +56,7 @@ val guessNumber = GuessNumber(
 While `askGuess` waits, `askGuessState` holds a `UiState`: `input` is what to show, and calling `action(50)` answers it.
 When there is nothing to ask, the state is `null`.
 
-A test can answer in the same way, with no UI. The `test` module has helpers for it (from 0.3.0):
+A test can answer in the same way, with no UI. The `test` module has helpers for it:
 
 ```kotlin
 @Test
@@ -86,7 +88,7 @@ Each module is its own artifact, so take only what you need.
 | `show-progress` | `ShowProgress` shows progress while an action runs |
 | `on-demand-feature` | `OnDemandFeature` starts a part of the app when it is opened and stops it when it is closed |
 | `combine` | `map`, `combine` and others for `StateFlow`, whose result is still a `StateFlow` |
-| `annotations` | `@Node` and `@Diagram`, which [Visual IDE](https://github.com/lynnfield/visual-ide) reads from the source code |
+| `annotations` | `@Node` and `@Diagram`, which [Flowseam](https://github.com/lynnfield/flowseam) reads from the source code |
 | `test` | `RecordingAction` and `answer`, for tests that play the outside world |
 | `all` | everything above except `test`, in one dependency |
 
@@ -98,9 +100,9 @@ repositories {
 }
 
 dependencies {
-    implementation("com.genovich.components:action:0.2.1")
-    implementation("com.genovich.components:uistate:0.2.1")
-    implementation("com.genovich.components:update-loop:0.2.1")
+    implementation("com.genovich.components:action:0.3.0")
+    implementation("com.genovich.components:uistate:0.3.0")
+    implementation("com.genovich.components:update-loop:0.3.0")
 }
 ```
 
@@ -126,7 +128,7 @@ Targets: JVM (also for Android), JS and Wasm in the browser, and iOS.
 
 What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
 
-To release, push a tag such as `v0.2.1`. CI tests and uploads that version to Maven Central, and the deployment then
+To release, push a tag such as `v0.3.0`. CI tests and uploads that version to Maven Central, and the deployment then
 waits in the Central portal until you publish it there.
 
 ## License

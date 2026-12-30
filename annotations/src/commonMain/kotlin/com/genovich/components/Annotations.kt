@@ -1,7 +1,7 @@
 package com.genovich.components
 
 /**
- * Marks a class that is a node of a diagram in [Visual IDE](https://github.com/lynnfield/visual-ide).
+ * Marks a class that is a node of a diagram in [Flowseam](https://github.com/lynnfield/flowseam).
  * Read from the source code only, so it adds nothing to the compiled app.
  *
  * @property label the name shown on the node, if it isn't the name of the class
@@ -12,7 +12,7 @@ package com.genovich.components
 annotation class Node(val label: String = "", val category: String = "")
 
 /**
- * Marks a class whose body Visual IDE has generated from a diagram.
+ * Marks a class whose body Flowseam has generated from a diagram.
  * Read from the source code only, so it adds nothing to the compiled app.
  *
  * @property version the version of the generated format
